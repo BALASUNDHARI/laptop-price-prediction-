@@ -1,0 +1,48 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Predictor</title>
+    <style>
+        body { font-family: Arial; background: #eef; padding: 20px; }
+        .box { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 0 10px #ccc; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; }
+        button { width: 100%; padding: 12px; background: green; color: white; font-size: 16px; border: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>💻 Laptop Price Predictor</h2>
+        <form method="post" action="/predict">
+            <label>Brand (Encoded)</label>
+            <select name="brand">
+                <option value="0">Acer</option>
+                <option value="1">Asus</option>
+                <option value="2">Lenovo</option>
+                <!-- Add more as per dataset encoding -->
+            </select>
+
+            <label>Processor Speed (GHz)</label>
+            <input type="text" name="speed" required>
+
+            <label>RAM Size (GB)</label>
+            <input type="number" name="ram" required>
+
+            <label>Storage Capacity (GB)</label>
+            <input type="number" name="storage" required>
+
+            <label>Screen Size (inches)</label>
+            <input type="text" name="screen" required>
+
+            <label>Weight (kg)</label>
+            <input type="text" name="weight" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+        <h3 style="text-align:center; margin-top: 20px;">{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
